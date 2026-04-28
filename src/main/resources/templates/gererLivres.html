@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Gerer les Livres</title>
+</head>
+<body>
+<h1>Gestion des Livres</h1>
+
+<h2>Ajouter un Livre</h2>
+<form th:action="@{/livre/ajouterLivre}" method="post">
+    <label for="isbn">ISBN :</label>
+    <input type="text" id="isbn" name="isbn" required/>
+    <br/>
+    <label for="titre">Titre :</label>
+    <input type="text" id="titre" name="titre" required/>
+    <br/>
+    <label for="anneeParution">Annee de Parution :</label>
+    <input type="number" id="anneeParution" name="anneeParution" required/>
+    <br/>
+    <button type="submit">Ajouter</button>
+</form>
+
+<h2>Liste des Livres</h2>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ISBN</th>
+        <th>Titre</th>
+        <th>Annee de Parution</th>
+        <th>Auteurs</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="livre : ${livres}">
+        <td th:text="${livre.isbn}"></td>
+        <td th:text="${livre.titre}"></td>
+        <td th:text="${livre.anneeParution}"></td>
+        <td>
+            <span th:each="auteur, stat : ${livre.auteurs}">
+                <span th:text="${auteur.nomPrenom}"></span>
+                <span th:if="${!stat.last}">, </span>
+            </span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<br/>
+<a th:href="@{/}">Retour a l'accueil</a>
+</body>
+</html>
