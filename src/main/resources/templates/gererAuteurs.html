@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Gerer les Auteurs</title>
+</head>
+<body>
+<h1>Gestion des Auteurs</h1>
+
+<h2>Ajouter un Auteur</h2>
+<form th:action="@{/auteur/ajouterAuteur}" method="post">
+    <label for="nomPrenom">Nom et Prenom :</label>
+    <input type="text" id="nomPrenom" name="nomPrenom" required/>
+    <button type="submit">Ajouter</button>
+</form>
+
+<h2>Liste des Auteurs</h2>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nom et Prenom</th>
+        <th>Points</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="auteur : ${auteurs}">
+        <td th:text="${auteur.idAuteur}"></td>
+        <td th:text="${auteur.nomPrenom}"></td>
+        <td th:text="${auteur.nbrePoints}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<br/>
+<a th:href="@{/}">Retour a l'accueil</a>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Bibliotheque</title>
+</head>
+<body>
+<h1>Bienvenue dans la Bibliotheque</h1>
+<ul>
+    <li><a th:href="@{/auteur/gererAuteurs}">Gerer les Auteurs</a></li>
+    <li><a th:href="@{/livre/gererLivres}">Gerer les Livres</a></li>
+    <li><a th:href="@{/livre/affecterAuteur}">Affecter un Auteur a un Livre</a></li>
+</ul>
+</body>
+</html>

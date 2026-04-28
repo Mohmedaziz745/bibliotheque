@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Affecter un Auteur</title>
+</head>
+<body>
+<h1>Affecter un Auteur a un Livre</h1>
+
+<form th:action="@{/livre/ajouterAffectation}" method="post">
+    <label for="isbnLivre">Livre :</label>
+    <select id="isbnLivre" name="isbnLivre" required>
+        <option value="">-- Choisir un livre --</option>
+        <option th:each="livre : ${livres}" th:value="${livre.isbn}" th:text="${livre.titre}"></option>
+    </select>
+    <br/>
+    <label for="idAuteur">Auteur :</label>
+    <select id="idAuteur" name="idAuteur" required>
+        <option value="">-- Choisir un auteur --</option>
+        <option th:each="auteur : ${auteurs}" th:value="${auteur.idAuteur}" th:text="${auteur.nomPrenom}"></option>
+    </select>
+    <br/>
+    <button type="submit">Affecter</button>
+</form>
+
+<br/>
+<a th:href="@{/}">Retour a l'accueil</a>
+</body>
+</html>
