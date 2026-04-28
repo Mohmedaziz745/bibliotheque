@@ -6,9 +6,9 @@ export default defineConfig({
   server: {
     port: 3000,
     proxy: {
-      // Toutes les requêtes /api/* sont redirigées vers Spring Boot localhost:8080
+      // Toutes les requêtes /api/* sont redirigées vers Spring Boot localhost:9191
       '/api': {
-        target: 'http://localhost:8080',
+        target: 'http://localhost:9191',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, '')
       }
